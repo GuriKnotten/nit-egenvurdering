@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NiT — Egenvurdering internsamling 8. mai</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#0c2c5a;
+  --navy-mid:#1a4080;
+  --blue:#2563eb;
+  --blue-light:#dbeafe;
+  --green:#065f46;
+  --green-light:#d1fae5;
+  --amber:#92400e;
+  --amber-light:#fef3c7;
+  --red:#991b1b;
+  --red-light:#fee2e2;
+  --slate:#f8f8f6;
+  --border:#e4e4df;
+  --text:#1a1a1a;
+  --muted:#6b7280;
+  --subtle:#9ca3af;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--slate);color:var(--text);font-size:15px;line-height:1.6;min-height:100vh;}
+
+.header{background:var(--navy);padding:2rem 0;margin-bottom:2.5rem;}
+.header-inner{max-width:680px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.header h1{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;color:#fff;letter-spacing:-0.3px;}
+.header p{font-size:12px;color:#93c5fd;margin-top:3px;}
+.leader-btn{font-size:12px;color:#93c5fd;border:1px solid rgba(147,197,253,0.3);border-radius:8px;padding:7px 14px;background:transparent;cursor:pointer;white-space:nowrap;font-family:'DM Sans',sans-serif;}
+.leader-btn:hover{background:rgba(147,197,253,0.1);}
+
+.container{max-width:680px;margin:0 auto;padding:0 1.5rem 4rem;}
+
+.intro-card{background:#fff;border-radius:14px;border:1px solid var(--border);padding:1.25rem 1.5rem;margin-bottom:1.75rem;font-size:13px;color:var(--muted);line-height:1.7;}
+.intro-card strong{color:var(--navy);font-weight:600;}
+
+.id-card{background:#fff;border-radius:14px;border:1px solid var(--border);padding:1.25rem 1.5rem;margin-bottom:1.75rem;}
+.id-card label{font-size:11px;font-weight:600;color:var(--subtle);letter-spacing:0.6px;text-transform:uppercase;display:block;margin-bottom:8px;}
+.id-row{display:flex;gap:12px;}
+.id-row input,.id-row select{flex:1;font-size:13px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--text);font-family:'DM Sans',sans-serif;appearance:none;}
+.id-row input:focus,.id-row select:focus{outline:none;border-color:var(--blue);}
+
+.section{background:#fff;border-radius:14px;border:1px solid var(--border);margin-bottom:1.5rem;overflow:hidden;}
+.sec-head{display:flex;align-items:center;gap:12px;padding:1rem 1.5rem;border-bottom:1px solid var(--border);}
+.sec-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;}
+.sec-title{font-size:14px;font-weight:600;color:var(--navy);}
+.sec-body{padding:1.25rem 1.5rem;}
+.q{margin-bottom:1.25rem;}
+.q:last-child{margin-bottom:0;}
+.q label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px;line-height:1.55;}
+textarea{width:100%;min-height:80px;resize:vertical;font-size:13px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.5;}
+textarea:focus{outline:none;border-color:var(--blue);}
+
+.act-wrap{margin-top:10px;overflow-x:auto;}
+.act-table{width:100%;border-collapse:collapse;min-width:520px;}
+.act-table thead th{text-align:left;font-size:10px;font-weight:700;color:var(--subtle);letter-spacing:0.5px;text-transform:uppercase;padding:0 8px 8px;border-bottom:1px solid var(--border);}
+.act-table th.th-act{min-width:150px;}
+.act-table th.th-sub{min-width:140px;}
+.act-table th.th-pct{width:68px;text-align:center;}
+.act-table th.th-rel{width:108px;text-align:center;}
+.act-table th.th-x{width:28px;}
+.act-table tbody tr{border-bottom:1px solid #f5f5f3;}
+.act-table tbody tr:last-child{border-bottom:none;}
+.act-table td{padding:6px 8px;vertical-align:middle;}
+.act-table td input[type=text]{border:none;background:transparent;font-size:13px;color:var(--text);padding:3px 2px;width:100%;outline:none;font-family:'DM Sans',sans-serif;}
+.act-table td input[type=text]:focus{border-bottom:1px solid var(--blue);}
+.pct-inp{width:46px!important;text-align:right!important;border:1px solid var(--border)!important;border-radius:7px!important;padding:4px 7px!important;background:#fff!important;font-size:13px;font-family:'DM Sans',sans-serif;}
+.pct-inp:focus{border-color:var(--blue)!important;outline:none;}
+.rel-wrap{display:flex;align-items:center;gap:3px;justify-content:center;}
+.rdots{display:flex;gap:2px;}
+.rdot{width:9px;height:9px;border-radius:50%;border:1px solid #d1d5db;background:#f3f4f6;cursor:pointer;flex-shrink:0;transition:all 0.1s;}
+.rval{font-size:11px;font-weight:700;min-width:14px;text-align:center;color:var(--subtle);}
+.x-btn{background:none;border:none;cursor:pointer;color:#d1d5db;font-size:15px;padding:0 2px;line-height:1;}
+.x-btn:hover{color:var(--muted);}
+.add-sub-btn{font-size:11px;color:var(--subtle);background:none;border:none;cursor:pointer;padding:3px 6px;font-family:'DM Sans',sans-serif;display:block;margin-top:2px;}
+.add-sub-btn:hover{color:var(--muted);}
+.sub-row td{background:#fafaf8;border-bottom:1px solid #f0f0ec!important;}
+.sub-row td:first-child{padding-left:22px;}
+.sub-indent{font-size:11px;color:var(--subtle);margin-right:4px;}
+.sub-sum-ok{font-size:10px;color:#059669;font-weight:600;margin-left:4px;}
+.sub-sum-over{font-size:10px;color:#dc2626;font-weight:600;margin-left:4px;}
+.sub-sum-neutral{font-size:10px;color:var(--subtle);margin-left:4px;}
+.cat-row-main td{background:#fff;}
+
+.tbl-footer{display:flex;align-items:center;justify-content:space-between;margin-top:10px;}
+.add-row-btn{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px 14px;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.add-row-btn:hover{background:var(--slate);}
+.pct-total{font-size:12px;color:var(--muted);}
+.pct-ok{color:var(--green);font-weight:600;}
+.pct-over{color:var(--red);font-weight:600;}
+.pct-under{font-weight:600;}
+.rel-legend{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:11px;color:var(--subtle);flex-wrap:wrap;}
+.rl{width:7px;height:7px;border-radius:50%;display:inline-block;}
+
+.range-row{display:flex;align-items:center;gap:12px;margin-top:6px;}
+.range-row input[type=range]{flex:1;accent-color:var(--blue);}
+.range-lbl{font-size:13px;font-weight:600;min-width:130px;color:var(--text);}
+.range-ends{display:flex;justify-content:space-between;font-size:11px;color:var(--subtle);margin-top:3px;}
+
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.tag{padding:5px 12px;border-radius:20px;font-size:12px;cursor:pointer;border:1px solid var(--border);background:var(--slate);color:var(--muted);user-select:none;transition:all 0.12s;font-family:'DM Sans',sans-serif;}
+.tag.on{background:var(--blue-light);color:#1e40af;border-color:#93c5fd;}
+
+.submit-btn{width:100%;padding:13px;font-size:14px;font-weight:600;border:none;border-radius:10px;background:var(--navy);color:#fff;cursor:pointer;margin-top:1.75rem;font-family:'DM Serif Display',serif;letter-spacing:0.2px;}
+.submit-btn:hover{background:var(--navy-mid);}
+.submit-btn:disabled{opacity:0.5;cursor:default;}
+
+.success-wrap{text-align:center;padding:3rem 1.5rem;}
+.success-icon{width:56px;height:56px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-size:24px;}
+.success-wrap h2{font-family:'DM Serif Display',serif;font-size:22px;color:var(--navy);font-weight:400;margin-bottom:8px;}
+.success-wrap p{font-size:13px;color:var(--muted);line-height:1.6;max-width:400px;margin:0 auto 1.5rem;}
+.dl-btn{display:inline-block;padding:10px 24px;background:var(--navy);color:#fff;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;}
+.dl-btn:hover{background:var(--navy-mid);}
+.reset-link{display:block;margin-top:12px;font-size:12px;color:var(--subtle);cursor:pointer;}
+.reset-link:hover{color:var(--muted);}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem;}
+.stat{background:#fff;border-radius:12px;border:1px solid var(--border);padding:14px 16px;}
+.stat .n{font-size:24px;font-weight:600;color:var(--navy);}
+.stat .l{font-size:11px;color:var(--subtle);margin-top:2px;}
+
+.resp-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:12px;}
+.resp-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;gap:8px;}
+.resp-name{font-size:14px;font-weight:600;color:var(--navy);}
+.resp-meta{font-size:11px;color:var(--subtle);margin-top:2px;}
+.dept-pill{font-size:11px;color:var(--muted);background:var(--slate);padding:3px 10px;border-radius:20px;border:1px solid var(--border);white-space:nowrap;}
+.act-list{margin-bottom:0;}
+.act-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid #f5f5f3;}
+.act-item:last-child{border-bottom:none;}
+.act-item-name{flex:1;font-size:12px;color:var(--muted);}
+.act-item-subs{font-size:11px;color:var(--subtle);}
+.act-bar{width:72px;height:5px;background:#f3f4f6;border-radius:3px;overflow:hidden;margin-top:5px;flex-shrink:0;}
+.act-bar-fill{height:100%;border-radius:3px;background:#2563eb;}
+.act-pct{font-size:11px;color:var(--muted);min-width:28px;text-align:right;flex-shrink:0;}
+.act-rel{font-size:11px;font-weight:700;min-width:18px;text-align:center;flex-shrink:0;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid #f5f5f3;}
+.col-label{font-size:10px;font-weight:700;letter-spacing:0.5px;margin-bottom:3px;}
+.col-text{font-size:12px;color:var(--muted);line-height:1.5;}
+
+.ai-btn{width:100%;padding:12px;font-size:14px;font-weight:600;border:none;border-radius:10px;background:var(--navy);color:#fff;cursor:pointer;margin-bottom:1.25rem;font-family:'DM Serif Display',serif;}
+.ai-btn:hover{background:var(--navy-mid);}
+.ai-btn:disabled{opacity:0.5;cursor:default;}
+.ai-box{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.5rem;font-size:13px;color:var(--text);line-height:1.8;white-space:pre-wrap;margin-bottom:1rem;}
+.copy-btn{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--border);border-radius:8px;padding:7px 16px;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.copy-btn:hover{background:var(--slate);}
+.empty{text-align:center;padding:3rem 0;font-size:13px;color:var(--subtle);}
+
+@media(max-width:500px){
+  .id-row,.stat-row{flex-direction:column;grid-template-columns:1fr;}
+  .two-col{grid-template-columns:1fr;}
+  .header-inner{flex-direction:column;align-items:flex-start;gap:8px;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <h1>NiT — Egenvurdering</h1>
+      <p>Internsamling 8. mai 2025</p>
+    </div>
+    <button class="leader-btn" onclick="showView('leader')">Ledervisning →</button>
+  </div>
+</div>
+
+<!-- EMPLOYEE VIEW -->
+<div id="view-employee">
+<div class="container">
+
+  <div id="form-area">
+    <div class="intro-card">
+      <strong>Kjære kollega,</strong><br>
+      Svar så ærlig og konkret som du klarer. Besvarelsene brukes som grunnlag for samtaler 8. mai — ikke som evaluering av deg. Målet er å hjelpe oss jobbe smartere og trives bedre. Bruk ca. 30–40 minutter. Når du trykker «Send inn» lastes det ned en liten fil som du sender til Guri på e-post.
+    </div>
+
+    <div class="id-card">
+      <label>Navn og avdeling</label>
+      <div class="id-row">
+        <input type="text" id="emp-name" placeholder="Ditt fulle navn">
+        <select id="emp-dept">
+          <option value="">Velg avdeling...</option>
+          <option>Næringspolitikk og kommunikasjon</option>
+          <option>Medlemmer og marked</option>
+          <option>Innsikt og strategisk utvikling</option>
+          <option>Handelskammer</option>
+          <option>Ledelse</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-head">
+        <div class="sec-num" style="background:var(--blue-light);color:#1e40af;">1</div>
+        <span class="sec-title">Slik bruker jeg arbeidstiden min</span>
+      </div>
+      <div class="sec-body">
+        <div class="q">
+          <label>Nedenfor finner du forslag til hovedaktiviteter — endre navnene om de ikke passer, og legg til egne. Angi hvor stor andel av arbeidstiden du bruker på hver (totalt 100&nbsp;%). Legg gjerne til underkategorier som beskriver hva arbeidet konkret innebærer. Vurder til slutt relevansen av hver aktivitet for våre medlemmer og NiTs oppdrag (1&nbsp;=&nbsp;lite relevant, 10&nbsp;=&nbsp;svært relevant).</label>
+          <div class="act-wrap">
+            <table class="act-table">
+              <thead>
+                <tr>
+                  <th class="th-act">Hovedaktivitet / underkategori</th>
+                  <th class="th-sub"></th>
+                  <th class="th-pct">Tidsandel&nbsp;%</th>
+                  <th class="th-rel">Relevans for<br>medlemmene/oppdraget</th>
+                  <th class="th-x"></th>
+                </tr>
+              </thead>
+              <tbody id="act-tbody"></tbody>
+            </table>
+          </div>
+          <div class="tbl-footer">
+            <button class="add-row-btn" onclick="addCat()">+ Legg til aktivitet</button>
+            <div class="pct-total">Sum: <span id="pct-sum" class="pct-under">0</span>&nbsp;%</div>
+          </div>
+          <div class="rel-legend">
+            <span class="rl" style="background:#dc2626;"></span>1–3 lav&nbsp;&nbsp;
+            <span class="rl" style="background:#d97706;"></span>4–6 middels&nbsp;&nbsp;
+            <span class="rl" style="background:#059669;"></span>7–10 høy relevans
+          </div>
+        </div>
+        <div class="q">
+          <label>Er det oppgaver du bruker tid på som du mener ikke burde ligge hos deg — eller som bør organiseres annerledes?</label>
+          <textarea id="q1" placeholder="F.eks. administrative rutiner, koordinering, møter uten klart formål..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-head">
+        <div class="sec-num" style="background:var(--green-light);color:var(--green);">2</div>
+        <span class="sec-title">Styrker og energi</span>
+      </div>
+      <div class="sec-body">
+        <div class="q">
+          <label>Når er du på ditt beste? Beskriv oppgaver, situasjoner eller samarbeidsformer der du virkelig får brukt styrkene dine.</label>
+          <textarea id="q2" placeholder="Konkrete eksempler er mest nyttige..."></textarea>
+        </div>
+        <div class="q">
+          <label>Hvilke oppgaver eller situasjoner tapper deg for energi?</label>
+          <textarea id="q3" placeholder="Vær konkret og ærlig — dette er viktig informasjon"></textarea>
+        </div>
+        <div class="q">
+          <label>Velg de egenskapene du opplever som dine viktigste styrker i jobben (velg inntil 4):</label>
+          <div class="tags" id="tag-group">
+            <span class="tag" onclick="toggleTag(this)">Relasjonsbygging</span>
+            <span class="tag" onclick="toggleTag(this)">Skriftlig kommunikasjon</span>
+            <span class="tag" onclick="toggleTag(this)">Muntlig formidling</span>
+            <span class="tag" onclick="toggleTag(this)">Strategisk analyse</span>
+            <span class="tag" onclick="toggleTag(this)">Prosjektledelse</span>
+            <span class="tag" onclick="toggleTag(this)">Kreativitet</span>
+            <span class="tag" onclick="toggleTag(this)">Strukturering</span>
+            <span class="tag" onclick="toggleTag(this)">Rådgivning</span>
+            <span class="tag" onclick="toggleTag(this)">Digital kompetanse</span>
+            <span class="tag" onclick="toggleTag(this)">Politisk forståelse</span>
+            <span class="tag" onclick="toggleTag(this)">Nettverksbygging</span>
+            <span class="tag" onclick="toggleTag(this)">Gjennomføring</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-head">
+        <div class="sec-num" style="background:var(--amber-light);color:var(--amber);">3</div>
+        <span class="sec-title">Prioritering og arbeidsbelastning</span>
+      </div>
+      <div class="sec-body">
+        <div class="q">
+          <label>Hvordan vil du beskrive din nåværende arbeidsbelastning?</label>
+          <div class="range-row">
+            <input type="range" min="1" max="5" value="3" step="1" id="wl-range" oninput="document.getElementById('wl-lbl').textContent=wlbls[this.value-1]">
+            <span class="range-lbl" id="wl-lbl">Passe</span>
+          </div>
+          <div class="range-ends"><span>For lite å gjøre</span><span>Fullstendig overveldet</span></div>
+        </div>
+        <div class="q">
+          <label>Hva mener du vi bør slutte å gjøre — eller gjøre mye mindre av?</label>
+          <textarea id="q4" placeholder="Vær modig — dette er nettopp den typen innspill vi trenger"></textarea>
+        </div>
+        <div class="q">
+          <label>Hva mener du vi bør starte med — eller gjøre mer av — for å løse oppdraget bedre?</label>
+          <textarea id="q5" placeholder="Tiltak, leveranser, samarbeidsformer, verktøy..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-head">
+        <div class="sec-num" style="background:#e0f2fe;color:#0c4a6e;">4</div>
+        <span class="sec-title">Utvikling</span>
+      </div>
+      <div class="sec-body">
+        <div class="q">
+          <label>Hva ønsker du å bli bedre på — for å løse oppgavene dine bedre og bidra mer for NiT?</label>
+          <textarea id="q6" placeholder="Kompetanse, ferdigheter, verktøy, arbeidsformer..."></textarea>
+        </div>
+        <div class="q">
+          <label>Er det verktøy, metoder eller teknologi (inkl. KI) du mener du/vi bør ta i bruk eller bruke bedre?</label>
+          <textarea id="q7" placeholder="Din vurdering..."></textarea>
+        </div>
+        <div class="q">
+          <label>Er det oppgaver, tiltak eller leveranser du mener NiT som organisasjon bør utvikle eller gjøre bedre?</label>
+          <textarea id="q8" placeholder="Nye tjenester, bedre prosesser, tydeligere prioriteringer..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-head">
+        <div class="sec-num" style="background:#f3f4f6;color:var(--muted);">5</div>
+        <span class="sec-title">Fritt felt</span>
+      </div>
+      <div class="sec-body">
+        <div class="q">
+          <label>Er det noe annet du ønsker å løfte inn i samlingen — om arbeidsmiljø, samhandling, struktur eller annet?</label>
+          <textarea id="q9" placeholder="Alt er relevant her"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <button class="submit-btn" id="submit-btn" onclick="submitForm()">Send inn egenvurdering</button>
+  </div>
+
+  <div id="success-area" style="display:none;">
+    <div class="success-wrap">
+      <div class="success-icon">✓</div>
+      <h2>Takk for din besvarelse</h2>
+      <p>Filen <strong id="dl-filename"></strong> er lastet ned til din nedlastingsmappe. Send den til Guri på e-post.</p>
+      <button class="dl-btn" id="dl-again-btn">Last ned filen på nytt</button>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- LEADER VIEW -->
+<div id="view-leader" style="display:none;">
+<div class="container">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.75rem;padding-bottom:1rem;border-bottom:1px solid var(--border);">
+    <div>
+      <div style="font-size:14px;font-weight:600;color:var(--navy);">Ledervisning</div>
+      <div style="font-size:12px;color:var(--subtle);margin-top:2px;" id="leader-sub">Last inn JSON-filer for å se svar</div>
+    </div>
+    <button class="leader-btn" style="color:var(--muted);border-color:var(--border);" onclick="showView('employee')">← Tilbake</button>
+  </div>
+
+  <div style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.25rem 1.5rem;margin-bottom:1.5rem;">
+    <div style="font-size:12px;font-weight:600;color:var(--subtle);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:10px;">Last inn besvarelser</div>
+    <input type="file" id="file-input" multiple accept=".json" onchange="loadFiles(this.files)" style="font-size:13px;color:var(--muted);">
+    <div style="font-size:11px;color:var(--subtle);margin-top:6px;">Velg alle JSON-filene du har mottatt fra medarbeiderne på én gang (hold Ctrl/Cmd for å velge flere).</div>
+  </div>
+
+  <div id="leader-content" style="display:none;">
+    <div class="stat-row">
+      <div class="stat"><div class="n" id="s-count">0</div><div class="l">Innsendte besvarelser</div></div>
+      <div class="stat"><div class="n" id="s-wl">—</div><div class="l">Snitt arbeidsbelastning</div></div>
+      <div class="stat"><div class="n" id="s-rel">—</div><div class="l">Snitt relevans (vektet)</div></div>
+    </div>
+
+    <button class="ai-btn" id="ai-btn" onclick="generateSummary()">Generer AI-oppsummering av organisasjonen</button>
+    <div id="ai-area" style="display:none;margin-bottom:1.5rem;">
+      <div class="ai-box" id="ai-box"></div>
+      <button class="copy-btn" onclick="copyAI()">Kopier oppsummering</button>
+    </div>
+
+    <div id="resp-list"></div>
+  </div>
+
+</div>
+</div>
+
+<script>
+const wlbls = ['For lite å gjøre','Litt lite','Passe','Litt mye','Overveldet'];
+let catId = 0;
+let subId = 0;
+const cats = [];
+let lastData = null;
+let loadedResponses = [];
+
+const DEFAULT_CATS = [
+  'Arrangementer og møteplasser',
+  'Næringspolitisk arbeid og påvirkning',
+  'Kommunikasjon og innhold',
+  'Medlemsoppfølging og marked',
+  'Fagråd, lokalstyrer og nettverk',
+  'Handelskammer',
+  'Innsiktsarbeid',
+  'Ledelse og administrasjon'
+];
+
+function rdColor(v){
+  if(!v)return null;
+  if(v<=3)return'#dc2626';
+  if(v<=6)return'#d97706';
+  return'#059669';
+}
+
+function addCat(name){
+  const id=catId++;
+  cats.push({id,subs:[]});
+  const tbody=document.getElementById('act-tbody');
+  const tr=document.createElement('tr');
+  tr.id='cat-'+id;
+  tr.className='cat-row-main';
+  tr.innerHTML=`
+    <td colspan="2"><input type="text" placeholder="Navn på aktivitet..." id="cn-${id}" value="${name||''}" style="font-weight:500;width:100%;"></td>
+    <td style="text-align:center;">
+      <span id="cp-${id}" style="font-size:13px;font-weight:600;color:var(--subtle);">0%</span>
+    </td>
+    <td style="text-align:center;font-size:11px;color:var(--subtle);">angis per<br>underkategori</td>
+    <td><button class="x-btn" onclick="delCat(${id})">×</button></td>`;
+  tbody.appendChild(tr);
+
+  const addRow=document.createElement('tr');
+  addRow.id='add-sub-row-'+id;
+  addRow.className='sub-row';
+  addRow.innerHTML=`<td colspan="5" style="padding:3px 8px 6px 22px;"><button class="add-sub-btn" onclick="addSub(${id})">+ legg til underkategori</button></td>`;
+  tbody.appendChild(addRow);
+
+  updateSum();
+}
+
+function subDots(sid){
+  return Array.from({length:10},(_,i)=>`<div class="rdot" id="srd-${sid}-${i+1}" onclick="setSubRel(${sid},${i+1})"></div>`).join('');
+}
+
+function addSub(cid){
+  const cat=cats.find(c=>c.id===cid);
+  if(!cat)return;
+  const sid=subId++;
+  cat.subs.push({id:sid,name:'',pct:0,rel:0});
+
+  const addRow=document.getElementById('add-sub-row-'+cid);
+  const tr=document.createElement('tr');
+  tr.id='sub-'+sid;
+  tr.className='sub-row';
+  tr.innerHTML=`
+    <td style="padding-left:22px;"><span class="sub-indent">↳</span><input type="text" placeholder="Navn på underkategori..." id="sn-${sid}" style="width:calc(100% - 18px);font-size:12px;color:var(--muted);"></td>
+    <td></td>
+    <td style="text-align:center;"><input type="number" class="pct-inp" min="0" max="100" placeholder="0" id="sp-${sid}" style="font-size:12px;" oninput="updateCatSum(${cid})"></td>
+    <td><div class="rel-wrap"><div class="rdots">${subDots(sid)}</div><span class="rval" id="srv-${sid}">—</span></div></td>
+    <td><button class="x-btn" onclick="delSub(${cid},${sid})" style="font-size:13px;">×</button></td>`;
+  addRow.parentNode.insertBefore(tr,addRow);
+  updateCatSum(cid);
+}
+
+function setSubRel(sid,val){
+  for(let i=1;i<=10;i++){
+    const d=document.getElementById(`srd-${sid}-${i}`);
+    if(!d)continue;
+    const c=rdColor(val);
+    d.style.background=i<=val?c:'';
+    d.style.borderColor=i<=val?c:'#d1d5db';
+  }
+  const rv=document.getElementById('srv-'+sid);
+  if(rv){rv.textContent=val;rv.style.color=rdColor(val);}
+  cats.forEach(c=>c.subs.forEach(s=>{if(s.id===sid)s.rel=val;}));
+}
+
+function delSub(cid,sid){
+  const cat=cats.find(c=>c.id===cid);
+  if(cat)cat.subs=cat.subs.filter(s=>s.id!==sid);
+  const tr=document.getElementById('sub-'+sid);
+  if(tr)tr.remove();
+  updateCatSum(cid);
+}
+
+function updateCatSum(cid){
+  const cat=cats.find(c=>c.id===cid);
+  if(!cat)return;
+  let subTotal=0;
+  cat.subs.forEach(s=>{
+    const el=document.getElementById('sp-'+s.id);
+    const v=parseInt(el&&el.value)||0;
+    s.pct=v;
+    subTotal+=v;
+  });
+  const display=document.getElementById('cp-'+cid);
+  if(display){
+    display.textContent=subTotal+'%';
+    display.style.color=subTotal>0?'var(--text)':'var(--subtle)';
+  }
+  updateSum();
+}
+
+function delCat(id){
+  const cat=cats.find(c=>c.id===id);
+  if(cat){cat.subs.forEach(s=>{const tr=document.getElementById('sub-'+s.id);if(tr)tr.remove();});}
+  const i=cats.findIndex(c=>c.id===id);
+  if(i>=0)cats.splice(i,1);
+  const tr=document.getElementById('cat-'+id);
+  if(tr)tr.remove();
+  const ar=document.getElementById('add-sub-row-'+id);
+  if(ar)ar.remove();
+  updateSum();
+}
+
+function updateSum(){
+  let s=0;
+  cats.forEach(c=>{
+    const el=document.getElementById('cp-'+c.id);
+    if(el) s+=parseInt(el.textContent)||0;
+  });
+  const el=document.getElementById('pct-sum');
+  if(el){el.textContent=s;el.className=s===100?'pct-ok':s>100?'pct-over':'pct-under';}
+}
+
+function toggleTag(el){
+  const g=el.parentElement;
+  const on=g.querySelectorAll('.tag.on');
+  if(el.classList.contains('on')){el.classList.remove('on');return;}
+  if(on.length>=4)return;
+  el.classList.add('on');
+}
+
+function collectForm(){
+  const name=document.getElementById('emp-name').value.trim();
+  const dept=document.getElementById('emp-dept').value;
+  const activities=cats.map(c=>{
+    const n=document.getElementById('cn-'+c.id);
+    const subs=c.subs.map(s=>{
+      const sn=document.getElementById('sn-'+s.id);
+      return{name:sn?sn.value.trim():'',pct:s.pct||0,rel:s.rel||0};
+    }).filter(s=>s.name);
+    const totalPct=subs.reduce((a,s)=>a+s.pct,0);
+    return{name:n?n.value.trim():'',pct:totalPct,subs};
+  }).filter(a=>a.name);
+  const strengths=Array.from(document.querySelectorAll('#tag-group .tag.on')).map(t=>t.textContent);
+  const wl=parseInt(document.getElementById('wl-range').value);
+  return{name,dept,activities,strengths,workload:wl,workloadLabel:wlbls[wl-1],
+    reorganize:document.getElementById('q1').value.trim(),
+    strengthsText:document.getElementById('q2').value.trim(),
+    drains:document.getElementById('q3').value.trim(),
+    stop:document.getElementById('q4').value.trim(),
+    start:document.getElementById('q5').value.trim(),
+    develop:document.getElementById('q6').value.trim(),
+    tools:document.getElementById('q7').value.trim(),
+    developOrg:document.getElementById('q8').value.trim(),
+    free:document.getElementById('q9').value.trim(),
+    submittedAt:new Date().toISOString()};
+}
+
+function downloadJSON(data){
+  const fname='NiT_egenvurdering_'+data.name.replace(/\s+/g,'-')+'.json';
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=fname;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  return fname;
+}
+
+function submitForm(){
+  const data=collectForm();
+  if(!data.name){alert('Skriv inn navnet ditt.');return;}
+  if(!data.dept){alert('Velg avdeling.');return;}
+  const total=data.activities.reduce((a,c)=>a+c.pct,0);
+  if(total!==100){
+    const diff=total<100?`Du mangler ${100-total}%`:`Du er ${total-100}% over`;
+    alert(`Tidsfordelingen summerer til ${total}% — den må være nøyaktig 100%.\n${diff}.\n\nJuster prosentene i seksjon 1 før du sender inn.`);
+    document.getElementById('pct-sum').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  const btn=document.getElementById('submit-btn');
+  btn.disabled=true;btn.textContent='Lagrer...';
+  lastData=data;
+  const fname=downloadJSON(data);
+  document.getElementById('dl-filename').textContent=fname;
+  document.getElementById('dl-again-btn').onclick=()=>downloadJSON(data);
+  document.getElementById('form-area').style.display='none';
+  document.getElementById('success-area').style.display='block';
+}
+
+function resetForm(){
+  document.getElementById('emp-name').value='';
+  document.getElementById('emp-dept').value='';
+  document.getElementById('act-tbody').innerHTML='';
+  cats.length=0;catId=0;subId=0;
+  document.querySelectorAll('#tag-group .tag').forEach(t=>t.classList.remove('on'));
+  document.getElementById('wl-range').value=3;
+  document.getElementById('wl-lbl').textContent='Passe';
+  ['q1','q2','q3','q4','q5','q6','q7','q8','q9'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('form-area').style.display='block';
+  document.getElementById('success-area').style.display='none';
+  document.getElementById('submit-btn').disabled=false;
+  document.getElementById('submit-btn').textContent='Send inn egenvurdering';
+  DEFAULT_CATS.forEach(n=>addCat(n));
+  updateSum();
+}
+
+function showView(v){
+  document.getElementById('view-employee').style.display=v==='employee'?'block':'none';
+  document.getElementById('view-leader').style.display=v==='leader'?'block':'none';
+}
+
+function loadFiles(files){
+  loadedResponses=[];
+  let pending=files.length;
+  if(!pending)return;
+  Array.from(files).forEach(f=>{
+    const r=new FileReader();
+    r.onload=e=>{
+      try{loadedResponses.push(JSON.parse(e.target.result));}catch(err){}
+      pending--;
+      if(pending===0)renderLeader();
+    };
+    r.readAsText(f);
+  });
+}
+
+function renderLeader(){
+  const rs=loadedResponses;
+  document.getElementById('leader-content').style.display=rs.length?'block':'none';
+  document.getElementById('leader-sub').textContent=rs.length+' besvarelse'+(rs.length===1?'':'r')+' lastet inn';
+  if(!rs.length)return;
+
+  document.getElementById('s-count').textContent=rs.length;
+  const avgWl=rs.reduce((a,r)=>a+r.workload,0)/rs.length;
+  document.getElementById('s-wl').textContent=wlbls[Math.round(avgWl)-1]||'—';
+  let tp=0,trp=0;
+  rs.forEach(r=>r.activities.forEach(a=>{
+    tp+=a.pct;
+    if(a.subs&&a.subs.length){
+      a.subs.forEach(s=>{if(s.rel)trp+=s.pct*s.rel;});
+    }
+  }));
+  document.getElementById('s-rel').textContent=tp>0?(trp/tp).toFixed(1)+'/10':'—';
+
+  const list=document.getElementById('resp-list');
+  list.innerHTML='';
+  rs.sort((a,b)=>new Date(b.submittedAt)-new Date(a.submittedAt));
+  rs.forEach(r=>{
+    const card=document.createElement('div');
+    card.className='resp-card';
+    const date=new Date(r.submittedAt).toLocaleDateString('nb-NO',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+    const wlc=r.workload>=4?'#991b1b':r.workload===3?'#065f46':'#6b7280';
+    const acts=r.activities.map(a=>`
+      <div class="act-item">
+        <div class="act-item-name">${a.name}${a.subs&&a.subs.length?`<div class="act-item-subs">${a.subs.map(s=>`↳ ${s.name}${s.pct?` (${s.pct}%)`:''} ${s.rel?`<span style="font-weight:700;color:${rdColor(s.rel)};">${s.rel}</span>`:''}`).join(' &nbsp;')}</div>`:''}</div>
+        <div class="act-bar"><div class="act-bar-fill" style="width:${Math.min(a.pct,100)}%;"></div></div>
+        <span class="act-pct">${a.pct}%</span>
+      </div>`).join('');
+    card.innerHTML=`
+      <div class="resp-top">
+        <div>
+          <div class="resp-name">${r.name}</div>
+          <div class="resp-meta">${date} &nbsp;·&nbsp; Belastning: <span style="font-weight:600;color:${wlc};">${r.workloadLabel}</span></div>
+        </div>
+        <span class="dept-pill">${r.dept}</span>
+      </div>
+      <div class="act-list">${acts||'<span style="font-size:12px;color:#9ca3af;">Ingen aktiviteter</span>'}</div>
+      ${r.stop||r.start?`<div class="two-col">
+        ${r.stop?`<div><div class="col-label" style="color:#991b1b;">BØR SLUTTE MED</div><div class="col-text">${r.stop}</div></div>`:''}
+        ${r.start?`<div><div class="col-label" style="color:#065f46;">BØR STARTE MED</div><div class="col-text">${r.start}</div></div>`:''}
+      </div>`:''}
+      ${r.strengthsText||r.drains?`<div class="two-col">
+        ${r.strengthsText?`<div><div class="col-label" style="color:#1e40af;">PÅ SITT BESTE</div><div class="col-text">${r.strengthsText}</div></div>`:''}
+        ${r.drains?`<div><div class="col-label" style="color:#92400e;">TAPPER ENERGI</div><div class="col-text">${r.drains}</div></div>`:''}
+      </div>`:''}`;
+    list.appendChild(card);
+  });
+}
+
+async function generateSummary(){
+  const btn=document.getElementById('ai-btn');
+  const rs=loadedResponses;
+  if(!rs.length){alert('Ingen besvarelser lastet inn ennå.');return;}
+  btn.disabled=true;btn.textContent='Genererer oppsummering...';
+  const prompt=`Du er en erfaren organisasjonsrådgiver. Under er egenvurderingsdata fra ansatte i Næringsforeningen i Trondheimsregionen (NiT).
+
+NiTs misjon: «Vi skal bidra til utvikling og vekst for våre medlemmer gjennom sterk næringspolitisk innsats, innsiktsarbeid og gode møteplasser.»
+NiTs verdier: Ryddig, offensiv, samlende.
+NiTs næringspolitiske hovedsaker 2026: Totalforsvar og beredskap, lønnsomt privat næringsliv og norsk eierskap, kraft, areal og samfunnsutvikling.
+
+Skriv en kortfattet, direkte og ærlig oppsummering på norsk (maks 600 ord) strukturert i disse delene:
+1. Tidsbruk og prioritering — hva brukes tiden på, er det samsvar med oppdraget?
+2. Arbeidsbelastning — hvordan opplever folk arbeidsmengden?
+3. Relevans — hvilke aktiviteter scores lavt på relevans for medlemmene, og hva betyr det?
+4. Styrker og utviklingsbehov — hva er organisasjonens kollektive styrker og gap?
+5. Klare anbefalinger — 3–5 konkrete tiltak å prioritere på internsamlingen 8. mai.
+
+Vær direkte og konstruktiv. Skriv i hele avsnitt, ikke bullpoints. Unngå generiske fraser.
+
+Data:
+${JSON.stringify(rs,null,2)}`;
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})
+    });
+    const d=await resp.json();
+    const text=d.content&&d.content[0]&&d.content[0].text?d.content[0].text:'Kunne ikke generere oppsummering.';
+    document.getElementById('ai-box').textContent=text;
+    document.getElementById('ai-area').style.display='block';
+  }catch(e){
+    document.getElementById('ai-box').textContent='Noe gikk galt. Sjekk internettilkobling og prøv igjen.';
+    document.getElementById('ai-area').style.display='block';
+  }
+  btn.disabled=false;btn.textContent='Oppdater AI-oppsummering';
+}
+
+function copyAI(){
+  const t=document.getElementById('ai-box').textContent;
+  navigator.clipboard.writeText(t).then(()=>alert('Kopiert!')).catch(()=>alert('Merk teksten manuelt og kopier.'));
+}
+
+DEFAULT_CATS.forEach(n=>addCat(n));
+updateSum();
+</script>
+</body>
+</html>
